@@ -1,6 +1,12 @@
     export type Currency = "BDT"| "USD"
     export type Taka = number
 
+    export interface Organizatio{
+        name : string;
+        address? : string;
+        phoneNumber? : string; 
+    }
+
     export interface Customer {
         name : string;
         phone: string;
