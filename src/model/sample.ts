@@ -11,24 +11,6 @@ export const sampleInvoice: Invoice = {
     address: "House 14, Road 7, Dhanmondi, Dhaka",
   },
   items: [
-    {
-      id: 1,
-      productName: "Mechanical Keyboard",
-      unitPrice: 10, 
-      quantity: 1,
-    },
-    {
-      id: 2,
-      productName: "USB-C Braided Cable",
-      unitPrice: 12.33,
-      quantity: 2,
-    },
-    {
-      id: 3,
-      productName: "Wireless Mouse",
-      unitPrice: 11.75, 
-      quantity: 3,
-    },
   ],
   amountPaid: 150, 
 };

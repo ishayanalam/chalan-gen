@@ -29,4 +29,3 @@
         amountToPay: Taka;
         due: Taka;
 }
-
