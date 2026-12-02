@@ -1,5 +1,5 @@
     export type Currency = "BDT"| "USD"
-    export type Paisa = number
+    export type Taka = number
 
     export interface Customer {
         name : string;
@@ -10,7 +10,7 @@
     export interface LineItem {
         id : number;
         productName : string;
-        unitPrice : Paisa; 
+        unitPrice : Taka; 
         quantity : number;
     }
 
@@ -24,9 +24,9 @@
     }
 
     export interface InvoiceTotals {
-        subtotal: Paisa;
-        roundingAdjustment: Paisa;
-        amountToPay: Paisa;
-        due: Paisa;
+        subtotal: Taka;
+        roundingAdjustment: Taka;
+        amountToPay: Taka;
+        due: Taka;
 }
 
