@@ -17,7 +17,7 @@ function App() {
             dispatch({ type: "REPLACE_INVOICE", invoice: next })
           }
         />
-        <ItemsEditor items={invoice.items} dispatch={dispatch} />
+        {/* <ItemsEditor items={invoice.items} dispatch={dispatch} /> */}
       </div>
       <InvoicePreview invoice={invoice} />
     </div>
