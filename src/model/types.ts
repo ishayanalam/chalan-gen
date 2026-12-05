@@ -36,3 +36,10 @@ export interface InvoiceTotals {
   amountToPay: Taka;
   due: Taka;
 }
+export interface InvoiceTotals {
+  subtotal: Taka;
+  roundingAdjustment: Taka;
+  amountToPay: Taka;
+  due: Taka; // never negative
+  overpaid: Taka; // never negative, 0 unless the customer paid too much
+}

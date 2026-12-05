@@ -24,7 +24,9 @@ function TotalRow({ label, value, bold = false }: TotalRowProps): ReactElement {
   );
 }
 
-export default function InvoicePreview({ invoice }: InvoicePreviewProps): ReactElement {
+export default function InvoicePreview({
+  invoice,
+}: InvoicePreviewProps): ReactElement {
   const { organization, customer, items, amountPaid } = invoice;
   const totals = calculateTotals(invoice);
 
@@ -120,7 +122,15 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps): ReactE
             bold
           />
           <TotalRow label="Paid" value={formatTaka(amountPaid)} />
-          <TotalRow label="Due" value={formatTaka(totals.due)} bold />
+          {totals.overpaid > 0 ? (
+            <TotalRow
+              label="Overpaid"
+              value={formatSignedTaka(totals.overpaid)}
+              bold
+            />
+          ) : (
+            <TotalRow label="Due" value={formatTaka(totals.due)} bold />
+          )}
         </div>
       </section>
     </div>

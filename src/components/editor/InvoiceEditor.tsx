@@ -2,6 +2,9 @@ import type { ReactElement } from "react";
 import type { Customer, Invoice, Organization } from "../../model/types";
 import { Field } from "./Field";
 import { TextInput } from "./TextInput";
+import { calculateTotals } from "../../model/calc";
+import { formatSignedTaka, formatTaka } from "../../helpers/format";
+import { NumberInput } from "./NumberInput";
 
 interface InvoiceEditorProps {
   invoice: Invoice;
@@ -23,6 +26,7 @@ export function InvoiceEditor({
       organization: { ...invoice.organization, ...changes },
     });
   }
+  const totals = calculateTotals(invoice);
 
   return (
     <div className="space-y-6">
@@ -91,6 +95,47 @@ export function InvoiceEditor({
             onChange={(address) => updateCustomer({ address })}
           />
         </Field>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="font-semibold">Payment</h2>
+
+        <div className="flex justify-between">
+          <span>Subtotal</span>
+          <span className="tabular-nums">{formatTaka(totals.subtotal)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Rounding</span>
+          <span className="tabular-nums">
+            {formatSignedTaka(totals.roundingAdjustment)}
+          </span>
+        </div>
+        <div className="flex justify-between font-medium">
+          <span>Amount to pay</span>
+          <span className="tabular-nums">{formatTaka(totals.amountToPay)}</span>
+        </div>
+
+        <Field label="Amount paid by customer">
+          <NumberInput
+            className="w-full"
+            value={invoice.amountPaid}
+            onChange={(amountPaid) => onChange({ ...invoice, amountPaid })}
+          />
+        </Field>
+
+        {totals.overpaid > 0 ? (
+          <div className="flex justify-between font-semibold text-green-700">
+            <span>Overpaid (return to customer)</span>
+            <span className="tabular-nums">
+              {formatSignedTaka(totals.overpaid)}
+            </span>
+          </div>
+        ) : (
+          <div className="flex justify-between font-semibold text-red-700">
+            <span>Due</span>
+            <span className="tabular-nums">{formatTaka(totals.due)}</span>
+          </div>
+        )}
       </section>
     </div>
   );

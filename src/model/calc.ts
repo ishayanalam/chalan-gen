@@ -6,13 +6,14 @@ export function calculateLineTotal(item: LineItem): number {
 }
 
 export function calculateSubtotal(items: LineItem[]): Taka {
-  return items.reduce((sum, item) => sum + calculateLineTotal(item), 0)
+  return items.reduce((sum, item) => sum + calculateLineTotal(item), 0);
 }
 
-export function calculateTotals(invoice: Invoice) : InvoiceTotals{
-    const subtotal = calculateSubtotal(invoice.items);
-    const amountToPay = Math.ceil(subtotal - 0.5);
-    const roundingAdjustment = Number((amountToPay - subtotal).toFixed(2));
-    const due = Math.max(0, roundToPoisha(amountToPay - invoice.amountPaid));
-    return { subtotal, roundingAdjustment, amountToPay, due };
+export function calculateTotals(invoice: Invoice): InvoiceTotals {
+  const subtotal = calculateSubtotal(invoice.items);
+  const amountToPay = Math.ceil(subtotal - 0.5);
+  const roundingAdjustment = Number((amountToPay - subtotal).toFixed(2));
+  const due = Math.max(0, roundToPoisha(amountToPay - invoice.amountPaid));
+  const overpaid = Math.max(0, roundToPoisha(invoice.amountPaid - amountToPay));
+  return { subtotal, roundingAdjustment, amountToPay, due, overpaid };
 }
