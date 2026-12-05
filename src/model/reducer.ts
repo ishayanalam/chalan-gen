@@ -1,21 +1,10 @@
 import type { Invoice, LineItem } from "./types";
 
-type EditableField = Exclude<keyof LineItem, "id">;
-
-// One variant per editable field, so the value type always matches the field
-type ItemUpdate = {
-  [K in EditableField]: { field: K; value: LineItem[K] };
-}[EditableField];
-
 export type InvoiceAction =
   | { type: "REPLACE_INVOICE"; invoice: Invoice }
-  | { type: "ADD_ITEM"; id: string }
-  | { type: "REMOVE_ITEM"; id: string }
-  | { type: "UPDATE_ITEM"; id: string; update: ItemUpdate };
-
-function assertNever(value: never): never {
-  throw new Error(`Unhandled action: ${JSON.stringify(value)}`);
-}
+  | { type: "ADD_ITEM"; item: LineItem }
+  | { type: "UPDATE_ITEM"; item: LineItem }
+  | { type: "REMOVE_ITEM"; id: string };
 
 export function invoiceReducer(state: Invoice, action: InvoiceAction): Invoice {
   switch (action.type) {
@@ -23,12 +12,14 @@ export function invoiceReducer(state: Invoice, action: InvoiceAction): Invoice {
       return action.invoice;
 
     case "ADD_ITEM":
+      return { ...state, items: [...state.items, action.item] };
+
+    case "UPDATE_ITEM":
       return {
         ...state,
-        items: [
-          ...state.items,
-          { id: action.id, productName: "", unitPrice: 0, quantity: 1 },
-        ],
+        items: state.items.map((item) =>
+          item.id === action.item.id ? action.item : item,
+        ),
       };
 
     case "REMOVE_ITEM":
@@ -37,17 +28,10 @@ export function invoiceReducer(state: Invoice, action: InvoiceAction): Invoice {
         items: state.items.filter((item) => item.id !== action.id),
       };
 
-    case "UPDATE_ITEM":
-      return {
-        ...state,
-        items: state.items.map((item) =>
-          item.id === action.id
-            ? { ...item, [action.update.field]: action.update.value }
-            : item,
-        ),
-      };
-
-    default:
-      return assertNever(action);
+    default: {
+      // If you add an action and forget to handle it, TypeScript errors here
+      const unhandled: never = action;
+      return unhandled;
+    }
   }
 }

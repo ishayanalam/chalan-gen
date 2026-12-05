@@ -1,21 +1,19 @@
+import { useReducer } from "react";
+import InvoicePreview from "./components/preview/InvoicePreview";
+import { sampleInvoice } from "./model/sample";
 
-import { useState } from 'react'
-import InvoicePreview from './components/preview/InvoicePreview'
-import { sampleInvoice } from './model/sample'
-import type { Invoice } from './model/types'
-import Editor from './components/editor/Editor';
+import { invoiceReducer } from "./model/reducer";
+import ItemsEditor from "./components/editor/ItemsEditor";
 
 function App() {
-
-  const [invoice,setInvoice] = useState<Invoice>(sampleInvoice);
-
+  const [invoice, dispatch] = useReducer(invoiceReducer, sampleInvoice);
 
   return (
-  <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-gray-100 p-6">
       <InvoicePreview invoice={invoice} />
-      <Editor/>
+      <ItemsEditor items={invoice.items} dispatch={dispatch} />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
