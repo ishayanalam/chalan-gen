@@ -3,7 +3,6 @@ import InvoicePreview from "./components/preview/InvoicePreview";
 import { sampleInvoice } from "./model/sample";
 import { InvoiceEditor } from "./components/editor/InvoiceEditor";
 import { invoiceReducer } from "./model/reducer";
-import ItemsEditor from "./components/editor/ItemsEditor";
 
 function App() {
   const [invoice, dispatch] = useReducer(invoiceReducer, sampleInvoice);
@@ -16,6 +15,7 @@ function App() {
           onChange={(next) =>
             dispatch({ type: "REPLACE_INVOICE", invoice: next })
           }
+          dispatch={dispatch}
         />
         {/* <ItemsEditor items={invoice.items} dispatch={dispatch} /> */}
       </div>
