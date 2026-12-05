@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  /* Brand (teal) */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-paper: #ffffff;
+  --color-paper-ink: #000000;
+  /* Semantic colours: name the purpose, not the shade */
+  --color-page: #f4f6f8; /* app background */
+  --color-surface: #ffffff; /* cards, inputs, invoice paper */
+  --color-line: #d9dee3; /* borders, dividers */
+  --color-ink: #1f2933; /* main text */
+  --color-muted: #6b7785; /* labels, hints */
+  --color-danger: #dc2626; /* due, remove */
+  --color-success: #15803d; /* overpaid */
+
+  /* Shape and type */
+  --radius-field: 0.375rem;
+  --text-label: 0.75rem;
+  --font-sans: "Inter", system-ui, sans-serif;
+}

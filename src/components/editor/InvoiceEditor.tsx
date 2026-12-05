@@ -2,9 +2,42 @@ import type { ReactElement } from "react";
 import type { Customer, Invoice, Organization } from "../../model/types";
 import { Field } from "./Field";
 import { TextInput } from "./TextInput";
+import { NumberInput } from "./NumberInput";
+import { Section } from "./Section";
 import { calculateTotals } from "../../model/calc";
 import { formatSignedTaka, formatTaka } from "../../helpers/format";
-import { NumberInput } from "./NumberInput";
+import { inputClass } from "../ui/inputClass";
+
+type Tone = "default" | "danger" | "success";
+
+const toneClass: Record<Tone, string> = {
+  default: "text-ink",
+  danger: "text-danger",
+  success: "text-success",
+};
+
+interface SummaryRowProps {
+  label: string;
+  value: string;
+  tone?: Tone;
+  bold?: boolean;
+}
+
+function SummaryRow({
+  label,
+  value,
+  tone = "default",
+  bold = false,
+}: SummaryRowProps): ReactElement {
+  return (
+    <div
+      className={`flex justify-between text-sm ${toneClass[tone]} ${bold ? "font-semibold" : ""}`}
+    >
+      <span>{label}</span>
+      <span className="tabular-nums">{value}</span>
+    </div>
+  );
+}
 
 interface InvoiceEditorProps {
   invoice: Invoice;
@@ -15,6 +48,8 @@ export function InvoiceEditor({
   invoice,
   onChange,
 }: InvoiceEditorProps): ReactElement {
+  const totals = calculateTotals(invoice);
+
   // Partial<Customer> means "any few fields of Customer"
   function updateCustomer(changes: Partial<Customer>): void {
     onChange({ ...invoice, customer: { ...invoice.customer, ...changes } });
@@ -26,117 +61,113 @@ export function InvoiceEditor({
       organization: { ...invoice.organization, ...changes },
     });
   }
-  const totals = calculateTotals(invoice);
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-3">
-        <h2 className="font-semibold">Organization</h2>
-        <Field label="Name">
-          <TextInput
-            className="w-full"
-            value={invoice.organization.name}
-            onChange={(name) => updateOrganization({ name })}
-          />
-        </Field>
-        <Field label="Address and details">
-          <textarea
-            className="w-full rounded border px-2 py-1"
-            rows={3}
-            value={invoice.organization.details}
-            onChange={(e) => updateOrganization({ details: e.target.value })}
-          />
-        </Field>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="font-semibold">Invoice</h2>
-        <Field label="Invoice number">
-          <TextInput
-            className="w-full"
-            value={invoice.invoiceNumber ?? ""}
-            onChange={(invoiceNumber) =>
-              onChange({ ...invoice, invoiceNumber })
-            }
-          />
-        </Field>
-        <Field label="Date">
-          <input
-            className="w-full rounded border px-2 py-1"
-            type="date"
-            value={invoice.issueDate}
-            onChange={(e) =>
-              onChange({ ...invoice, issueDate: e.target.value })
-            }
-          />
-        </Field>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="font-semibold">Customer</h2>
-        <Field label="Name">
-          <TextInput
-            className="w-full"
-            value={invoice.customer.name}
-            onChange={(name) => updateCustomer({ name })}
-          />
-        </Field>
-        <Field label="Phone">
-          <TextInput
-            className="w-full"
-            value={invoice.customer.phone}
-            onChange={(phone) => updateCustomer({ phone })}
-          />
-        </Field>
-        <Field label="Address">
-          <TextInput
-            className="w-full"
-            value={invoice.customer.address}
-            onChange={(address) => updateCustomer({ address })}
-          />
-        </Field>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="font-semibold">Payment</h2>
-
-        <div className="flex justify-between">
-          <span>Subtotal</span>
-          <span className="tabular-nums">{formatTaka(totals.subtotal)}</span>
+    <div className="space-y-3">
+      <Section title="Organization" collapsible>
+        <div className="space-y-2">
+          <Field label="Name">
+            <TextInput
+              className="w-full"
+              value={invoice.organization.name}
+              onChange={(name) => updateOrganization({ name })}
+            />
+          </Field>
+          <Field label="Address and details">
+            <textarea
+              className={`${inputClass} w-full resize-none`}
+              rows={2}
+              value={invoice.organization.details}
+              onChange={(e) => updateOrganization({ details: e.target.value })}
+            />
+          </Field>
         </div>
-        <div className="flex justify-between">
-          <span>Rounding</span>
-          <span className="tabular-nums">
-            {formatSignedTaka(totals.roundingAdjustment)}
-          </span>
-        </div>
-        <div className="flex justify-between font-medium">
-          <span>Amount to pay</span>
-          <span className="tabular-nums">{formatTaka(totals.amountToPay)}</span>
-        </div>
+      </Section>
 
-        <Field label="Amount paid by customer">
-          <NumberInput
-            className="w-full"
-            value={invoice.amountPaid}
-            onChange={(amountPaid) => onChange({ ...invoice, amountPaid })}
+      <Section title="Invoice and customer">
+        <div className="grid grid-cols-2 gap-2">
+          <Field label="Invoice number">
+            <TextInput
+              className="w-full"
+              value={invoice.invoiceNumber ?? ""}
+              onChange={(invoiceNumber) =>
+                onChange({ ...invoice, invoiceNumber })
+              }
+            />
+          </Field>
+          <Field label="Date">
+            <input
+              className={`${inputClass} w-full`}
+              type="date"
+              value={invoice.issueDate}
+              onChange={(e) =>
+                onChange({ ...invoice, issueDate: e.target.value })
+              }
+            />
+          </Field>
+          <Field label="Customer name">
+            <TextInput
+              className="w-full"
+              value={invoice.customer.name}
+              onChange={(name) => updateCustomer({ name })}
+            />
+          </Field>
+          <Field label="Phone">
+            <TextInput
+              className="w-full"
+              value={invoice.customer.phone}
+              onChange={(phone) => updateCustomer({ phone })}
+            />
+          </Field>
+          <Field label="Address" className="col-span-2">
+            <TextInput
+              className="w-full"
+              value={invoice.customer.address}
+              onChange={(address) => updateCustomer({ address })}
+            />
+          </Field>
+        </div>
+      </Section>
+
+      <Section title="Payment">
+        <div className="space-y-1">
+          <SummaryRow label="Subtotal" value={formatTaka(totals.subtotal)} />
+          <SummaryRow
+            label="Rounding"
+            value={formatSignedTaka(totals.roundingAdjustment)}
           />
-        </Field>
+          <SummaryRow
+            label="Amount to pay"
+            value={formatTaka(totals.amountToPay)}
+            bold
+          />
 
-        {totals.overpaid > 0 ? (
-          <div className="flex justify-between font-semibold text-green-700">
-            <span>Overpaid (return to customer)</span>
-            <span className="tabular-nums">
-              {formatSignedTaka(totals.overpaid)}
-            </span>
+          <div className="flex items-center justify-between py-1 text-sm">
+            <span>Paid</span>
+            <NumberInput
+              className="w-28"
+              value={invoice.amountPaid}
+              onChange={(amountPaid) => onChange({ ...invoice, amountPaid })}
+            />
           </div>
-        ) : (
-          <div className="flex justify-between font-semibold text-red-700">
-            <span>Due</span>
-            <span className="tabular-nums">{formatTaka(totals.due)}</span>
-          </div>
-        )}
-      </section>
+
+          {totals.overpaid > 0 ? (
+            <SummaryRow
+              label="Overpaid (return)"
+              value={formatSignedTaka(totals.overpaid)}
+              tone="success"
+              bold
+            />
+          ) : (
+            <SummaryRow
+              label="Due"
+              value={formatTaka(totals.due)}
+              tone="danger"
+              bold
+            />
+          )}
+        </div>
+      </Section>
     </div>
   );
 }

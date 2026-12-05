@@ -12,8 +12,7 @@ export default function ItemsEditor({
   items,
   dispatch,
 }: ItemsEditorProps): ReactElement {
-  
-    function addItem(): void {
+  function addItem(): void {
     dispatch({
       type: "ADD_ITEM",
       item: {
@@ -42,7 +41,7 @@ export default function ItemsEditor({
 
       <button
         type="button"
-        className="rounded border px-3 py-1"
+        className="rounded-field bg-brand-600 px-3 py-1 text-sm font-medium text-white hover:bg-brand-700"
         onClick={addItem}
       >
         + Add item

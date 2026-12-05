@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { inputClass } from "../ui/inputClass";
 
 interface TextInputProps {
   value: string;
@@ -15,7 +16,7 @@ export function TextInput({
 }: TextInputProps): ReactElement {
   return (
     <input
-      className={`rounded border px-2 py-1 ${className}`}
+      className={`${inputClass} ${className}`}
       value={value}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}

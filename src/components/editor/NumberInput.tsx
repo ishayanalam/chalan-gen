@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { inputClass } from "../ui/inputClass";
 
 interface NumberInputProps {
   value: number;
@@ -13,7 +14,7 @@ export function NumberInput({
 }: NumberInputProps): ReactElement {
   return (
     <input
-      className={`rounded border px-2 py-1 text-right ${className}`}
+      className={`${inputClass} text-right tabular-nums ${className}`}
       type="number"
       step="any"
       min="0"
