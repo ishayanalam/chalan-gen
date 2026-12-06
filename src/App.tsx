@@ -1,11 +1,15 @@
 import { useReducer } from "react";
 import InvoicePreview from "./components/preview/InvoicePreview";
-import { sampleInvoice } from "./model/sample";
 import { InvoiceEditor } from "./components/editor/InvoiceEditor";
 import { invoiceReducer } from "./model/reducer";
+import { createEmptyInvoice } from "./model/emptyInvoice";
 
 function App() {
-  const [invoice, dispatch] = useReducer(invoiceReducer, sampleInvoice);
+  const [invoice, dispatch] = useReducer(
+    invoiceReducer,
+    undefined,
+    createEmptyInvoice,
+  );
 
   return (
     <div className="grid min-h-screen grid-cols-2 gap-6 bg-gray-100 p-6">
