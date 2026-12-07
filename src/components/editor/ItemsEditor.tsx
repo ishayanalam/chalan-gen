@@ -26,6 +26,13 @@ export default function ItemsEditor({
   return (
     <section className="space-y-2">
       <h2 className="font-semibold">Items</h2>
+      <div className="flex gap-2 text-label font-medium text-muted">
+        <span className="w-6 text-center">#</span>
+        <span className="flex-1">Product</span>
+        <span className="w-24 text-right">Price</span>
+        <span className="w-20 text-right">Qty</span>
+        <span className="w-8" />
+      </div>
 
       {items.map((item, index) => (
         <ItemRow

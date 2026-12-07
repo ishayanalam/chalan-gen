@@ -39,7 +39,7 @@ export function ItemRow({
         onChange={(quantity) => onChange({ ...item, quantity })}
       />
 
-      <button type="button" className="px-2 text-danger" onClick={onRemove}>
+      <button type="button" className="w-8 text-danger" onClick={onRemove}>
         ✕
       </button>
     </div>
