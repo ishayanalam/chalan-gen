@@ -34,27 +34,28 @@ export default function InvoicePreview({
     <div className="mx-auto min-h-[297mm] w-full max-w-[210mm] bg-white p-8 text-sm text-gray-900 shadow print:shadow-none">
       {/* Header */}
       <header className="flex items-start gap-6">
-        {organization.logo ? (
-          <img
-            src={organization.logo}
-            alt={`${organization.name} logo`}
-            className="h-20 w-20 rounded-full object-cover"
-          />
-        ) : (
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border text-xs text-gray-400">
-            Logo
-          </div>
-        )}
+        <div className="flex h-20 w-28 items-center">
+          {organization.logo ? (
+            <img
+              src={organization.logo}
+              alt={`${organization.name} logo`}
+              className="max-h-full max-w-full object-contain"
+            />
+          ) : (
+            <div className="flex h-20 w-20 items-center justify-center border text-xs">
+              {organization.name}
+            </div>
+          )}
+        </div>
+
         <div className="flex-1 text-center">
           <h1 className="text-xl font-bold">{organization.name}</h1>
-          <p className="whitespace-pre-line text-xs text-gray-600">
-            {organization.details}
-          </p>
+          <p className="whitespace-pre-line text-xs">{organization.details}</p>
         </div>
-        {/* Spacer so the name stays centered next to the logo */}
-        <div className="h-20 w-20" />
-      </header>
 
+        {/* Same width as the logo box, so the name stays centered */}
+        <div className="h-20 w-28" />
+      </header>
       {/* Customer and invoice info */}
       <section className="mt-6 space-y-0.5">
         <p>

@@ -3,6 +3,8 @@ import { Field } from "./Field";
 import { TextInput } from "./TextInput";
 import { inputClass } from "../ui/inputClass";
 
+import { LogoUpload } from "./LogoUpload";
+
 import type { Invoice, Organization } from "../../model/types";
 import type { ReactElement } from "react";
 
@@ -25,6 +27,10 @@ export default function OrganizationSection({
     <>
       <Section title="Organization" collapsible>
         <div className="space-y-2">
+          <LogoUpload
+            logo={invoice.organization.logo}
+            onChange={(logo) => updateOrganization({ logo })}
+          />
           <Field label="Name">
             <TextInput
               className="w-full"
