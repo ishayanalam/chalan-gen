@@ -12,8 +12,8 @@ function App() {
   );
 
   return (
-    <div className="grid min-h-screen grid-cols-2 gap-6 bg-gray-100 p-6">
-      <div className="space-y-6 print:hidden">
+    <div className="grid h-screen grid-cols-2 grid-rows-1 gap-6 overflow-hidden bg-page p-6 print:block print:h-auto print:overflow-visible print:bg-paper print:p-0">
+      <div className="min-h-0 overflow-y-auto pr-2 print:hidden">
         <InvoiceEditor
           invoice={invoice}
           onChange={(next) =>
@@ -21,9 +21,11 @@ function App() {
           }
           dispatch={dispatch}
         />
-        {/* <ItemsEditor items={invoice.items} dispatch={dispatch} /> */}
       </div>
-      <InvoicePreview invoice={invoice} />
+
+      <div className="min-h-0 overflow-y-auto print:overflow-visible">
+        <InvoicePreview invoice={invoice} />
+      </div>
     </div>
   );
 }
