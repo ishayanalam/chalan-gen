@@ -1,22 +1,29 @@
 # ChalanGen
 
-A small invoice (chalan) generator for shops. Fill in the editor on the left and see the printable invoice update live on the right.
+A compact, print-ready invoice (chalan) generator for shops. Fill in the editor and see the A4 invoice update live alongside customizable themes, layouts, and backgrounds.
 
-Built as a hands-on TypeScript learning project: strict types, no `any`, and all money logic kept separate from React.
+Built with strict TypeScript (no `any`), React, Tailwind CSS v4 semantic design tokens, and framework-free money logic.
 
 ## Features
 
-- Live preview that updates on every keystroke
-- Editable organization, customer, and invoice details
-- Items table: add, edit, and remove rows
-- Automatic subtotal, rounding adjustment, amount to pay, and due
-- Overpayment is shown separately as "Overpaid" instead of a negative due
-- Print-friendly invoice paper (pure black on white)
+- **Responsive workspace**: Side-by-side independently scrollable editor and preview on desktop (`lg+`), with an `Edit` / `Preview` switcher and quick `Print` button on mobile and tablet.
+- **Compact, priority-first editor**:
+  - Customer, invoice number/date, and line items appear first; a typical 5-item invoice fits comfortably without excessive scrolling.
+  - Pinned **Totals & Due** summary bar stays visible while adding or editing items.
+  - Collapsible **Organization** section (collapsed by default) with logo upload, validation, and client-side resizing.
+  - Two-step confirmation (`ConfirmButton`) on item and logo delete actions to prevent accidental clicks.
+  - Helpful placeholders and clear empty states (e.g. `"No items yet, add your first item"`).
+- **Customizable invoice preview** (`preview/styles/`):
+  - **Theme**: 7 accent colour presets + custom hex colour picker, and 5 font styles (`Clean Sans`, `Classic Serif`, `Modern Humanist`, `Editorial`, `Receipt Mono`).
+  - **Layout**: `Classic`, `Compact`, and `Modern` arrangements, plus configurable shop name size (`Auto`, `Small`, `Medium`, `Large`).
+  - **Background**: 6 paper colour presets + custom solid colour picker (with automatic light/dark contrast), and 6 CSS patterns (`Solid`, `Dots`, `Grid`, `Ledger Lines`, `Diagonal`, `Crosshatch`).
+- **Automatic taka calculations**: Subtotal, rounding adjustment, amount to pay, due, and separate `Overpaid` display instead of negative due.
+- **Persistence & printing**: Saves organization details and preview style options in `localStorage` with runtime type guards; hides editor/toolbar chrome on print and preserves chosen theme and background colours (`print-color-adjust: exact`).
 
 ## Tech stack
 
-- [Vite](https://vite.dev) + React + TypeScript (`strict: true`)
-- [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/vite`, with design tokens in `src/index.css`
+- [Vite](https://vite.dev) + React 19 + TypeScript (strict, `noUnusedLocals`, `noUnusedParameters`)
+- [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/vite`, with semantic design tokens in `src/index.css`
 - `useReducer` for invoice state
 - [pnpm](https://pnpm.io) as the package manager
 
@@ -31,49 +38,56 @@ If pnpm reports `ERR_PNPM_IGNORED_BUILDS` for `esbuild`, run `pnpm approve-build
 
 ### Useful commands
 
-| Command                       | What it does                               |
-| ----------------------------- | ------------------------------------------ |
-| `pnpm dev`                    | Start the dev server                       |
-| `pnpm build`                  | Type-check and build for production        |
-| `pnpm tsc -b --noEmit`        | Type-check only                            |
-| `pnpm tsx src/model/check.ts` | Run the calculation checks in the terminal |
+| Command        | What it does                               |
+| -------------- | ------------------------------------------ |
+| `pnpm dev`     | Start the Vite dev server                  |
+| `pnpm build`   | Type-check (`tsc -b`) and build production |
+| `pnpm lint`    | Run ESLint across the repository           |
+| `pnpm preview` | Preview the built production bundle        |
 
 ## How money works
 
-All amounts are in **taka**, stored as numbers with up to 2 decimals.
+All amounts are in **taka**, stored as numbers with up to 2 decimals (`src/model/calc.ts`):
 
-1. **Line total** = unit price x quantity (not rounded)
-2. **Subtotal** = sum of line totals, rounded once to 2 decimals
-3. **Amount to pay** = subtotal rounded to the nearest whole taka (an exact .50 rounds **down**)
-4. **Rounding adjustment** = amount to pay - subtotal (can be positive or negative)
-5. **Due** = amount to pay - amount paid, never below 0
-6. **Overpaid** = amount paid - amount to pay, never below 0
+1. **Line total** = `unitPrice × quantity`
+2. **Subtotal** = sum of all line totals
+3. **Amount to pay** = subtotal rounded to the nearest whole taka (`Math.ceil(subtotal - 0.5)`, so an exact `.50` rounds **down**)
+4. **Rounding adjustment** = `amountToPay - subtotal` (rounded to 2 decimals; can be positive or negative)
+5. **Due** = `amountToPay - amountPaid`, never below `0`
+6. **Overpaid** = `amountPaid - amountToPay`, never below `0`
 
-Subtotal, rounding, due, and overpaid are **derived values**. They are never stored in the invoice; `calculateTotals` computes them whenever they are needed.
+Subtotal, rounding adjustment, amount to pay, due, and overpaid are **derived values** computed by `calculateTotals` rather than stored on the invoice.
 
 ## Project structure
 
-```
+```text
 src/
-  model/        Types, calculations, reducer, sample data (no React)
-  helpers/      Display formatting (taka, signed taka, dates)
-  components/   Editor sections, shared UI pieces, invoice preview
-  index.css     Tailwind import and design tokens
+  model/                  Types, calculations, reducer, empty/sample invoices, preview style presets
+  helpers/                Formatting (taka, dates), image resizing, parsing, localStorage persistence
+  components/
+    editor/               Modular editor sections (Customer, Invoice, Items, Organization, Payment)
+                          and reusable UI primitives (Section, Field, Inputs, ConfirmButton, LogoUpload)
+    preview/              Modular A4 invoice preview (Header, CustomerInfo, ItemsTable, Totals)
+      styles/             Theme, layout, and background customization bar & panels
+    ui/                   Shared input styling tokens
+  App.tsx                 Responsive workspace layout and state wiring
+  index.css               Tailwind v4 import, semantic @theme tokens, and print rules
 ```
 
-Dependencies point one way: components import from `model/` and `helpers/`, and `model/` never imports from React or components.
+Dependencies point one way: components import from `model/` and `helpers/`, while `model/` stays independent of React UI components.
 
 ## Design tokens
 
-Colours, radius, and fonts are declared once in the `@theme` block of `src/index.css`. Components use semantic names (`text-muted`, `border-line`, `bg-surface`) instead of raw shades. The invoice paper has its own tokens (`bg-paper`, `text-paper-ink`) so editor restyling never affects what gets printed.
+Colours, radius, and typography tokens are defined in the `@theme` block of `src/index.css`. UI components use semantic token classes (`bg-page`, `bg-surface`, `text-ink`, `text-muted`, `border-line`, `text-danger`, `text-success`, `bg-brand-600`, `text-brand-ink`) rather than raw Tailwind palette shades, while invoice preview themes and backgrounds are resolved dynamically in `src/model/previewOptions.ts` and `src/components/preview/styles/previewStyles.ts`.
 
 ## Roadmap
 
-- [ ] Invoice number and date section in the editor
+- [x] Invoice number and date section in the editor
+- [x] Logo upload with validation and client-side resizing
+- [x] Remember organization details and preview styles in `localStorage` with typed validation
+- [x] Print styles and customizable preview themes, layouts, and backgrounds
 - [ ] Signatures for customer and seller
-- [ ] Logo upload
-- [ ] Save drafts to localStorage with typed validation
-- [ ] Print styles and PDF export
+- [ ] Save full invoice drafts to `localStorage`
 - [ ] Multiple invoices with a list page
 
 ## License
