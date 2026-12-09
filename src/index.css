@@ -23,3 +23,10 @@
   --text-label: 0.75rem;
   --font-sans: "Inter", system-ui, sans-serif;
 }
+
+@media print {
+  .invoice-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
