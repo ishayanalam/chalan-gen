@@ -1,4 +1,4 @@
-import type { Organizatio as OrganizationType } from "../../model/types";
+import type { Organization as OrganizationType } from "../../model/types";
 
 const organization: OrganizationType = {
   name: "ABC Technologies Ltd.",
