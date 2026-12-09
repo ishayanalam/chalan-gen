@@ -4,6 +4,40 @@ A compact, print-ready invoice (chalan) generator for shops. Fill in the editor 
 
 Built with strict TypeScript (no `any`), React, Tailwind CSS v4 semantic design tokens, and framework-free money logic.
 
+### Professional invoices. Simple workflow. Your shop, your style.
+
+**ChalanGen is a lightweight, web-based invoice generator designed for small shops and independent retailers.** It helps shop owners create professional, print-ready A4 invoices without complicated accounting software, spreadsheets, or manual calculations.
+
+### The Problem
+
+Many small businesses still rely on handwritten invoices or generic billing templates. Creating a professional-looking invoice, calculating totals, tracking payments, and managing customer details can become unnecessarily time-consuming.
+
+Existing business software can also feel overwhelming for shop owners who simply need a quick and reliable way to generate invoices.
+
+### The Solution
+
+ChalanGen makes invoice creation straightforward. Shop owners can enter customer information, add products, specify quantities and prices, and instantly see a professionally formatted invoice.
+
+Calculations happen automatically, including subtotals, rounding adjustments, payments, outstanding dues, and overpayments. The live preview updates as information changes, making the entire process intuitive and predictable.
+
+### What Makes ChalanGen Different?
+
+- **Live Invoice Preview:** See the invoice take shape as you enter information.
+
+- **Personalized Branding:** Add your shop logo and customize invoice colours, typography, layouts, and backgrounds.
+
+- **Simple Workspace:** A compact, priority-first editor keeps essential information accessible without unnecessary navigation.
+
+- **Accurate Money Handling:** Automatic taka calculations, rounding adjustments, due amounts, and overpayment tracking.
+
+- **Print-Ready Output:** Generate clean A4 invoices while preserving your selected visual styles.
+
+- **Remember Your Preferences:** Organization details and customization settings persist between sessions.
+
+### Designed for Everyday Business
+
+Whether it's a small retail shop, a local supplier, or an independent business, ChalanGen focuses on doing one essential job well: making invoice generation faster, simpler, and more professional.
+
 ## Features
 
 - **Responsive workspace**: Side-by-side independently scrollable editor and preview on desktop (`lg+`), with an `Edit` / `Preview` switcher and quick `Print` button on mobile and tablet.
