@@ -1,7 +1,8 @@
 import type { Dispatch, ReactElement } from "react";
-import type { LineItem } from "../../model/types";
 import type { InvoiceAction } from "../../model/reducer";
+import type { LineItem } from "../../model/types";
 import { ItemRow } from "./ItemRow";
+import { Section } from "./Section";
 
 interface ItemsEditorProps {
   items: readonly LineItem[];
@@ -23,36 +24,63 @@ export default function ItemsEditor({
       },
     });
   }
+
+  const itemCountLabel =
+    items.length > 0 ? (
+      <span className="text-xs font-medium text-muted">
+        {items.length} {items.length === 1 ? "item" : "items"}
+      </span>
+    ) : undefined;
+
   return (
-    <section className="space-y-2">
-      <h2 className="font-semibold">Items</h2>
-      <div className="flex gap-2 text-label font-medium text-muted">
-        <span className="w-6 text-center">#</span>
-        <span className="flex-1">Product</span>
-        <span className="w-24 text-right">Price</span>
-        <span className="w-20 text-right">Qty</span>
-        <span className="w-8" />
-      </div>
+    <Section title="Items" headerAction={itemCountLabel}>
+      {items.length === 0 ? (
+        <div className="rounded-field border border-dashed border-line bg-page/60 px-3 py-4 text-center">
+          <p className="text-sm text-muted">
+            No items yet, add your first item
+          </p>
+          <button
+            type="button"
+            onClick={addItem}
+            className="mt-2 cursor-pointer rounded-field bg-brand-600 px-3 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-700"
+          >
+            + Add item
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-1.5">
+          <div className="hidden text-label font-medium text-muted sm:grid sm:grid-cols-[20px_minmax(0,1fr)_84px_64px_72px_32px] sm:items-center sm:gap-1.5">
+            <span className="text-center">#</span>
+            <span>Item</span>
+            <span className="text-right">Price</span>
+            <span className="text-right">Qty</span>
+            <span className="text-right">Total</span>
+            <span />
+          </div>
 
-      {items.map((item, index) => (
-        <ItemRow
-          key={item.id}
-          item={item}
-          index={index}
-          onChange={(updated) =>
-            dispatch({ type: "UPDATE_ITEM", item: updated })
-          }
-          onRemove={() => dispatch({ type: "REMOVE_ITEM", id: item.id })}
-        />
-      ))}
+          {items.map((item, index) => (
+            <ItemRow
+              key={item.id}
+              item={item}
+              index={index}
+              onChange={(updated) =>
+                dispatch({ type: "UPDATE_ITEM", item: updated })
+              }
+              onRemove={() => dispatch({ type: "REMOVE_ITEM", id: item.id })}
+            />
+          ))}
 
-      <button
-        type="button"
-        className="rounded-field bg-brand-600 px-3 py-1 text-sm font-medium text-white hover:bg-brand-700"
-        onClick={addItem}
-      >
-        + Add item
-      </button>
-    </section>
+          <div className="pt-1">
+            <button
+              type="button"
+              className="cursor-pointer rounded-field bg-brand-600 px-3 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-700"
+              onClick={addItem}
+            >
+              + Add item
+            </button>
+          </div>
+        </div>
+      )}
+    </Section>
   );
 }

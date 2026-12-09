@@ -22,24 +22,34 @@ export default function OrganizationSection({
     });
   }
 
+  const summaryText =
+    invoice.organization.name.trim() || "Tap to set shop name & logo";
+
   return (
-    <Section title="Organization" collapsible>
+    <Section
+      title="Organization"
+      collapsible
+      defaultOpen={false}
+      summaryText={summaryText}
+    >
       <div className="space-y-2">
         <LogoUpload
           logo={invoice.organization.logo}
           onChange={(logo) => updateOrganization({ logo })}
         />
-        <Field label="Name">
+        <Field label="Shop name">
           <TextInput
             className="w-full"
+            placeholder="Your shop or business name"
             value={invoice.organization.name}
             onChange={(name) => updateOrganization({ name })}
           />
         </Field>
-        <Field label="Address and details">
+        <Field label="Details">
           <TextArea
             className="w-full"
             rows={2}
+            placeholder="Address, phone, or tagline"
             value={invoice.organization.details}
             onChange={(details) => updateOrganization({ details })}
           />

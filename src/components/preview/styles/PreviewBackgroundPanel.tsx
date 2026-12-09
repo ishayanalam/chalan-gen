@@ -19,7 +19,7 @@ export default function PreviewBackgroundPanel({
     <div className="mt-2.5 space-y-3 border-t border-line pt-2.5">
       <div>
         <div className="mb-1.5 text-label font-medium text-muted">Pattern</div>
-        <div className="grid grid-cols-6 gap-1.5">
+        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
           {BACKGROUND_PATTERN_PRESETS.map((pattern) => {
             const selected = background.patternId === pattern.id;
             return (
@@ -35,7 +35,7 @@ export default function PreviewBackgroundPanel({
                 }`}
               >
                 <span
-                  className="h-6 w-full rounded-xs border border-black/15"
+                  className="h-6 w-full rounded-xs border border-ink/20"
                   style={getBackgroundStyle({
                     color: background.color,
                     patternId: pattern.id,
@@ -71,7 +71,7 @@ export default function PreviewBackgroundPanel({
                 }`}
               >
                 <span
-                  className="h-3.5 w-3.5 rounded-full border border-black/20"
+                  className="h-3.5 w-3.5 rounded-full border border-ink/25"
                   style={{ backgroundColor: preset.hex }}
                 />
                 <span>{preset.label}</span>

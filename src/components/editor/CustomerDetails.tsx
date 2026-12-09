@@ -19,10 +19,11 @@ export default function CustomerDetails({
 
   return (
     <Section title="Customer">
-      <div className="grid grid-cols-2 gap-2">
-        <Field label="Customer name">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <Field label="Name">
           <TextInput
             className="w-full"
+            placeholder="e.g. Tanvir Ahmed"
             value={invoice.customer.name}
             onChange={(name) => updateCustomer({ name })}
           />
@@ -30,13 +31,15 @@ export default function CustomerDetails({
         <Field label="Phone">
           <TextInput
             className="w-full"
+            placeholder="017XX-XXXXXX"
             value={invoice.customer.phone}
             onChange={(phone) => updateCustomer({ phone })}
           />
         </Field>
-        <Field label="Address" className="col-span-2">
+        <Field label="Address" className="sm:col-span-2">
           <TextInput
             className="w-full"
+            placeholder="Delivery or billing address"
             value={invoice.customer.address}
             onChange={(address) => updateCustomer({ address })}
           />

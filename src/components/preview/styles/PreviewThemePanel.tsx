@@ -34,12 +34,12 @@ export default function PreviewThemePanel({
                 className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border transition-transform ${
                   selected
                     ? "scale-110 border-ink ring-2 ring-brand-500/30"
-                    : "border-black/15 hover:scale-105"
+                    : "border-ink/20 hover:scale-105"
                 }`}
                 style={{ backgroundColor: preset.hex }}
               >
                 {selected && (
-                  <span className="h-2 w-2 rounded-full bg-white shadow-xs" />
+                  <span className="h-2 w-2 rounded-full bg-brand-ink shadow-xs" />
                 )}
               </button>
             );

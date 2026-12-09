@@ -19,12 +19,17 @@ export function InvoiceEditor({
   dispatch,
 }: InvoiceEditorProps): ReactElement {
   return (
-    <div className="space-y-3">
-      <OrganizationSection invoice={invoice} onChange={onChange} />
-      <InvoiceDetails invoice={invoice} onChange={onChange} />
-      <CustomerDetails invoice={invoice} onChange={onChange} />
-      <ItemsEditor items={invoice.items} dispatch={dispatch} />
-      <PaymentSection invoice={invoice} onChange={onChange} />
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto pb-2 lg:pr-1">
+        <OrganizationSection invoice={invoice} onChange={onChange} />
+        <CustomerDetails invoice={invoice} onChange={onChange} />
+        <InvoiceDetails invoice={invoice} onChange={onChange} />
+        <ItemsEditor items={invoice.items} dispatch={dispatch} />
+      </div>
+
+      <div className="shrink-0 bg-page pt-2">
+        <PaymentSection invoice={invoice} onChange={onChange} />
+      </div>
     </div>
   );
 }

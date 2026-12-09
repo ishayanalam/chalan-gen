@@ -15,11 +15,12 @@ export default function InvoiceDetails({
   onChange,
 }: InvoiceDetailsProps): ReactElement {
   return (
-    <Section title="Invoice Details">
+    <Section title="Invoice">
       <div className="grid grid-cols-2 gap-2">
-        <Field label="Invoice number">
+        <Field label="No.">
           <TextInput
             className="w-full"
+            placeholder="e.g. INV-001"
             value={invoice.invoiceNumber ?? ""}
             onChange={(invoiceNumber) =>
               onChange({ ...invoice, invoiceNumber })

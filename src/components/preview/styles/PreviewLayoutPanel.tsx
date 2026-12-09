@@ -14,7 +14,7 @@ interface PreviewLayoutPanelProps {
 function LayoutThumbnail({ variant }: { variant: LayoutVariant }): ReactElement {
   if (variant === "compact") {
     return (
-      <div className="flex h-9 w-12 flex-col justify-between rounded border border-line bg-white p-1">
+      <div className="flex h-9 w-12 flex-col justify-between rounded border border-line bg-paper p-1">
         <div className="flex items-center justify-between gap-1">
           <div className="flex items-center gap-0.5">
             <span className="h-2 w-2 rounded-xs bg-ink/30" />
@@ -34,7 +34,7 @@ function LayoutThumbnail({ variant }: { variant: LayoutVariant }): ReactElement 
 
   if (variant === "modern") {
     return (
-      <div className="flex h-9 w-12 flex-col justify-between overflow-hidden rounded border border-line bg-white">
+      <div className="flex h-9 w-12 flex-col justify-between overflow-hidden rounded border border-line bg-paper">
         <div className="h-1 w-full bg-brand-600" />
         <div className="flex flex-1 flex-col justify-between p-1">
           <div className="flex items-start justify-between">
@@ -52,7 +52,7 @@ function LayoutThumbnail({ variant }: { variant: LayoutVariant }): ReactElement 
   }
 
   return (
-    <div className="flex h-9 w-12 flex-col justify-between rounded border border-line bg-white p-1">
+    <div className="flex h-9 w-12 flex-col justify-between rounded border border-line bg-paper p-1">
       <div className="flex items-center justify-between">
         <span className="h-2 w-2 rounded-xs bg-ink/25" />
         <span className="h-1.5 w-4 rounded-xs bg-ink/60" />
@@ -77,7 +77,7 @@ export default function PreviewLayoutPanel({
         <div className="mb-1.5 text-label font-medium text-muted">
           Invoice Layout
         </div>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {LAYOUT_PRESETS.map((preset) => {
             const selected = layout.variant === preset.id;
             return (
