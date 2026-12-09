@@ -1,23 +1,34 @@
+import type { ReactElement } from "react";
 import type { Organization as OrganizationType } from "../../model/types";
 
-const organization: OrganizationType = {
+const defaultOrganization: OrganizationType = {
   name: "ABC Technologies Ltd.",
-  address: "Dhaka, Bangladesh",
-  phoneNumber: "+8801712345678",
+  details: "Dhaka, Bangladesh\nPhone: +8801712345678",
+  logo: null,
 };
 
-function Organization() {
+interface OrganizationProps {
+  organization?: OrganizationType;
+}
+
+function Organization({
+  organization = defaultOrganization,
+}: OrganizationProps): ReactElement {
   return (
     <div>
+      {organization.logo && (
+        <img
+          src={organization.logo}
+          alt={`${organization.name} logo`}
+          className="max-h-16 max-w-28 object-contain"
+        />
+      )}
       <h2>{organization.name}</h2>
-      <p>
-        <strong>Address:</strong> {organization.address ?? "Not provided"}
-      </p>
-      <p>
-        <strong>Phone Number:</strong>{" "}
-        {organization.phoneNumber ?? "Not provided"}
+      <p className="whitespace-pre-line">
+        <strong>Details:</strong> {organization.details || "Not provided"}
       </p>
     </div>
   );
 }
+
 export default Organization;
